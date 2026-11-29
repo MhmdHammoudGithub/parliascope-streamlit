@@ -1,0 +1,13 @@
+streamlit>=1.39,<2
+plotly>=5.24,<7
+pyarrow>=17,<25
+PyYAML>=6.0,<7
+httpx>=0.27,<1
+gdown>=6.3,<7
+python-dotenv>=1,<2
+numpy>=1.26,<3
+scipy>=1.13,<2
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+openpyxl>=3.1,<4
+pytest>=7.4,<10
