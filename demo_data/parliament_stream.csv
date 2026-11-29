@@ -1,0 +1,193 @@
+batch_id,speech_id,simulated_at_utc,parliament,topic,political_group,valence,arousal
+1,DEMO-01-01,2026-01-15T09:00:00Z,Riverland Chamber,Public health,Progress,0.045,0.399
+1,DEMO-01-02,2026-01-15T09:00:30Z,Summit Council,Climate,Progress,0.021,0.525
+1,DEMO-01-03,2026-01-15T09:01:00Z,Harbor Assembly,Education,Progress,0.143,0.297
+1,DEMO-01-04,2026-01-15T09:01:30Z,Riverland Chamber,Climate,Progress,-0.223,0.723
+1,DEMO-01-05,2026-01-15T09:02:00Z,Summit Council,Education,Progress,0.24,0.215
+1,DEMO-01-06,2026-01-15T09:02:30Z,Harbor Assembly,Education,Unity,0.381,0.358
+1,DEMO-01-07,2026-01-15T09:03:00Z,Riverland Chamber,Education,Progress,0.572,0.354
+1,DEMO-01-08,2026-01-15T09:03:30Z,Summit Council,Education,Unity,0.28,0.413
+2,DEMO-02-01,2026-01-15T09:05:00Z,Summit Council,Education,Unity,0.524,0.416
+2,DEMO-02-02,2026-01-15T09:05:30Z,Harbor Assembly,Public health,Civic,0.297,0.575
+2,DEMO-02-03,2026-01-15T09:06:00Z,Riverland Chamber,Public health,Unity,0.291,0.428
+2,DEMO-02-04,2026-01-15T09:06:30Z,Summit Council,Climate,Progress,-0.123,0.591
+2,DEMO-02-05,2026-01-15T09:07:00Z,Harbor Assembly,Education,Progress,0.371,0.226
+2,DEMO-02-06,2026-01-15T09:07:30Z,Riverland Chamber,Education,Progress,0.127,0.241
+2,DEMO-02-07,2026-01-15T09:08:00Z,Summit Council,Climate,Unity,-0.125,0.549
+2,DEMO-02-08,2026-01-15T09:08:30Z,Harbor Assembly,Education,Civic,0.421,0.402
+3,DEMO-03-01,2026-01-15T09:10:00Z,Harbor Assembly,Education,Civic,0.578,0.456
+3,DEMO-03-02,2026-01-15T09:10:30Z,Riverland Chamber,Education,Unity,0.512,0.182
+3,DEMO-03-03,2026-01-15T09:11:00Z,Summit Council,Education,Progress,0.343,0.342
+3,DEMO-03-04,2026-01-15T09:11:30Z,Harbor Assembly,Public health,Civic,0.295,0.602
+3,DEMO-03-05,2026-01-15T09:12:00Z,Riverland Chamber,Public health,Unity,0.289,0.443
+3,DEMO-03-06,2026-01-15T09:12:30Z,Summit Council,Education,Civic,0.287,0.314
+3,DEMO-03-07,2026-01-15T09:13:00Z,Harbor Assembly,Education,Unity,0.2,0.357
+3,DEMO-03-08,2026-01-15T09:13:30Z,Riverland Chamber,Public health,Unity,-0.135,0.552
+4,DEMO-04-01,2026-01-15T09:15:00Z,Riverland Chamber,Climate,Unity,-0.089,0.567
+4,DEMO-04-02,2026-01-15T09:15:30Z,Summit Council,Public health,Unity,0.162,0.48
+4,DEMO-04-03,2026-01-15T09:16:00Z,Harbor Assembly,Education,Unity,0.505,0.41
+4,DEMO-04-04,2026-01-15T09:16:30Z,Riverland Chamber,Education,Unity,0.132,0.49
+4,DEMO-04-05,2026-01-15T09:17:00Z,Summit Council,Education,Civic,0.561,0.215
+4,DEMO-04-06,2026-01-15T09:17:30Z,Harbor Assembly,Education,Unity,0.396,0.365
+4,DEMO-04-07,2026-01-15T09:18:00Z,Riverland Chamber,Public health,Unity,-0.129,0.655
+4,DEMO-04-08,2026-01-15T09:18:30Z,Summit Council,Climate,Civic,0.022,0.673
+5,DEMO-05-01,2026-01-15T09:20:00Z,Summit Council,Education,Unity,0.568,0.227
+5,DEMO-05-02,2026-01-15T09:20:30Z,Harbor Assembly,Climate,Progress,-0.148,0.565
+5,DEMO-05-03,2026-01-15T09:21:00Z,Riverland Chamber,Climate,Civic,0.188,0.659
+5,DEMO-05-04,2026-01-15T09:21:30Z,Summit Council,Public health,Progress,0.238,0.426
+5,DEMO-05-05,2026-01-15T09:22:00Z,Harbor Assembly,Public health,Progress,0.14,0.532
+5,DEMO-05-06,2026-01-15T09:22:30Z,Riverland Chamber,Education,Unity,0.475,0.279
+5,DEMO-05-07,2026-01-15T09:23:00Z,Summit Council,Climate,Progress,-0.03,0.484
+5,DEMO-05-08,2026-01-15T09:23:30Z,Harbor Assembly,Education,Civic,0.221,0.427
+6,DEMO-06-01,2026-01-15T09:25:00Z,Harbor Assembly,Public health,Unity,-0.019,0.492
+6,DEMO-06-02,2026-01-15T09:25:30Z,Riverland Chamber,Climate,Unity,-0.138,0.572
+6,DEMO-06-03,2026-01-15T09:26:00Z,Summit Council,Education,Progress,0.431,0.171
+6,DEMO-06-04,2026-01-15T09:26:30Z,Harbor Assembly,Education,Civic,0.329,0.385
+6,DEMO-06-05,2026-01-15T09:27:00Z,Riverland Chamber,Education,Unity,0.525,0.247
+6,DEMO-06-06,2026-01-15T09:27:30Z,Summit Council,Education,Progress,0.335,0.189
+6,DEMO-06-07,2026-01-15T09:28:00Z,Harbor Assembly,Climate,Civic,-0.235,0.598
+6,DEMO-06-08,2026-01-15T09:28:30Z,Riverland Chamber,Education,Progress,0.397,0.192
+7,DEMO-07-01,2026-01-15T09:30:00Z,Riverland Chamber,Public health,Civic,0.138,0.441
+7,DEMO-07-02,2026-01-15T09:30:30Z,Summit Council,Climate,Unity,0.01,0.583
+7,DEMO-07-03,2026-01-15T09:31:00Z,Harbor Assembly,Public health,Civic,0.048,0.661
+7,DEMO-07-04,2026-01-15T09:31:30Z,Riverland Chamber,Budget,Civic,-0.281,0.586
+7,DEMO-07-05,2026-01-15T09:32:00Z,Summit Council,Budget,Progress,-0.397,0.784
+7,DEMO-07-06,2026-01-15T09:32:30Z,Harbor Assembly,Budget,Civic,-0.208,0.824
+7,DEMO-07-07,2026-01-15T09:33:00Z,Riverland Chamber,Budget,Progress,-0.188,0.815
+7,DEMO-07-08,2026-01-15T09:33:30Z,Summit Council,Budget,Civic,-0.195,0.795
+8,DEMO-08-01,2026-01-15T09:35:00Z,Summit Council,Budget,Unity,-0.317,0.521
+8,DEMO-08-02,2026-01-15T09:35:30Z,Harbor Assembly,Budget,Progress,-0.154,0.522
+8,DEMO-08-03,2026-01-15T09:36:00Z,Riverland Chamber,Budget,Unity,-0.097,0.767
+8,DEMO-08-04,2026-01-15T09:36:30Z,Summit Council,Public health,Progress,-0.085,0.638
+8,DEMO-08-05,2026-01-15T09:37:00Z,Harbor Assembly,Climate,Progress,0.146,0.484
+8,DEMO-08-06,2026-01-15T09:37:30Z,Riverland Chamber,Budget,Unity,-0.5,0.779
+8,DEMO-08-07,2026-01-15T09:38:00Z,Summit Council,Budget,Civic,-0.116,0.755
+8,DEMO-08-08,2026-01-15T09:38:30Z,Harbor Assembly,Budget,Progress,-0.233,0.688
+9,DEMO-09-01,2026-01-15T09:40:00Z,Harbor Assembly,Public health,Progress,-0.107,0.352
+9,DEMO-09-02,2026-01-15T09:40:30Z,Riverland Chamber,Budget,Unity,-0.254,0.791
+9,DEMO-09-03,2026-01-15T09:41:00Z,Summit Council,Climate,Civic,-0.169,0.564
+9,DEMO-09-04,2026-01-15T09:41:30Z,Harbor Assembly,Budget,Progress,-0.432,0.534
+9,DEMO-09-05,2026-01-15T09:42:00Z,Riverland Chamber,Climate,Progress,-0.161,0.548
+9,DEMO-09-06,2026-01-15T09:42:30Z,Summit Council,Budget,Progress,-0.412,0.566
+9,DEMO-09-07,2026-01-15T09:43:00Z,Harbor Assembly,Climate,Progress,0.123,0.481
+9,DEMO-09-08,2026-01-15T09:43:30Z,Riverland Chamber,Budget,Progress,-0.547,0.561
+10,DEMO-10-01,2026-01-15T09:45:00Z,Riverland Chamber,Climate,Unity,0.185,0.594
+10,DEMO-10-02,2026-01-15T09:45:30Z,Summit Council,Climate,Progress,0.074,0.771
+10,DEMO-10-03,2026-01-15T09:46:00Z,Harbor Assembly,Climate,Progress,-0.071,0.634
+10,DEMO-10-04,2026-01-15T09:46:30Z,Riverland Chamber,Budget,Progress,-0.505,0.819
+10,DEMO-10-05,2026-01-15T09:47:00Z,Summit Council,Budget,Progress,-0.342,0.564
+10,DEMO-10-06,2026-01-15T09:47:30Z,Harbor Assembly,Budget,Progress,-0.211,0.635
+10,DEMO-10-07,2026-01-15T09:48:00Z,Riverland Chamber,Public health,Progress,0.188,0.522
+10,DEMO-10-08,2026-01-15T09:48:30Z,Summit Council,Public health,Unity,-0.081,0.626
+11,DEMO-11-01,2026-01-15T09:50:00Z,Summit Council,Public health,Progress,-0.024,0.416
+11,DEMO-11-02,2026-01-15T09:50:30Z,Harbor Assembly,Budget,Civic,-0.435,0.781
+11,DEMO-11-03,2026-01-15T09:51:00Z,Riverland Chamber,Budget,Civic,-0.454,0.664
+11,DEMO-11-04,2026-01-15T09:51:30Z,Summit Council,Budget,Progress,-0.555,0.816
+11,DEMO-11-05,2026-01-15T09:52:00Z,Harbor Assembly,Public health,Progress,-0.044,0.328
+11,DEMO-11-06,2026-01-15T09:52:30Z,Riverland Chamber,Budget,Unity,-0.475,0.597
+11,DEMO-11-07,2026-01-15T09:53:00Z,Summit Council,Public health,Unity,0.226,0.646
+11,DEMO-11-08,2026-01-15T09:53:30Z,Harbor Assembly,Climate,Progress,0.166,0.644
+12,DEMO-12-01,2026-01-15T09:55:00Z,Harbor Assembly,Climate,Unity,-0.126,0.739
+12,DEMO-12-02,2026-01-15T09:55:30Z,Riverland Chamber,Budget,Progress,-0.293,0.534
+12,DEMO-12-03,2026-01-15T09:56:00Z,Summit Council,Public health,Unity,0.182,0.402
+12,DEMO-12-04,2026-01-15T09:56:30Z,Harbor Assembly,Climate,Progress,0.171,0.501
+12,DEMO-12-05,2026-01-15T09:57:00Z,Riverland Chamber,Budget,Progress,-0.375,0.612
+12,DEMO-12-06,2026-01-15T09:57:30Z,Summit Council,Budget,Unity,-0.397,0.847
+12,DEMO-12-07,2026-01-15T09:58:00Z,Harbor Assembly,Budget,Civic,-0.273,0.836
+12,DEMO-12-08,2026-01-15T09:58:30Z,Riverland Chamber,Budget,Progress,-0.281,0.586
+13,DEMO-13-01,2026-01-15T10:00:00Z,Riverland Chamber,Climate,Civic,-0.04,0.74
+13,DEMO-13-02,2026-01-15T10:00:30Z,Summit Council,Budget,Civic,-0.448,0.864
+13,DEMO-13-03,2026-01-15T10:01:00Z,Harbor Assembly,Climate,Unity,0.087,0.726
+13,DEMO-13-04,2026-01-15T10:01:30Z,Riverland Chamber,Climate,Civic,0.127,0.446
+13,DEMO-13-05,2026-01-15T10:02:00Z,Summit Council,Climate,Unity,0.069,0.694
+13,DEMO-13-06,2026-01-15T10:02:30Z,Harbor Assembly,Public health,Progress,0.294,0.42
+13,DEMO-13-07,2026-01-15T10:03:00Z,Riverland Chamber,Public health,Civic,0.155,0.502
+13,DEMO-13-08,2026-01-15T10:03:30Z,Summit Council,Public health,Unity,0.249,0.48
+14,DEMO-14-01,2026-01-15T10:05:00Z,Summit Council,Public health,Progress,0.083,0.334
+14,DEMO-14-02,2026-01-15T10:05:30Z,Harbor Assembly,Budget,Progress,-0.459,0.703
+14,DEMO-14-03,2026-01-15T10:06:00Z,Riverland Chamber,Budget,Civic,-0.287,0.653
+14,DEMO-14-04,2026-01-15T10:06:30Z,Summit Council,Climate,Unity,-0.001,0.715
+14,DEMO-14-05,2026-01-15T10:07:00Z,Harbor Assembly,Climate,Unity,0.054,0.476
+14,DEMO-14-06,2026-01-15T10:07:30Z,Riverland Chamber,Climate,Progress,-0.251,0.642
+14,DEMO-14-07,2026-01-15T10:08:00Z,Summit Council,Climate,Unity,0.144,0.563
+14,DEMO-14-08,2026-01-15T10:08:30Z,Harbor Assembly,Climate,Progress,-0.167,0.783
+15,DEMO-15-01,2026-01-15T10:10:00Z,Harbor Assembly,Budget,Progress,-0.314,0.61
+15,DEMO-15-02,2026-01-15T10:10:30Z,Riverland Chamber,Public health,Unity,0.319,0.405
+15,DEMO-15-03,2026-01-15T10:11:00Z,Summit Council,Budget,Progress,-0.22,0.856
+15,DEMO-15-04,2026-01-15T10:11:30Z,Harbor Assembly,Public health,Progress,0.127,0.359
+15,DEMO-15-05,2026-01-15T10:12:00Z,Riverland Chamber,Climate,Civic,-0.159,0.522
+15,DEMO-15-06,2026-01-15T10:12:30Z,Summit Council,Climate,Civic,0.005,0.621
+15,DEMO-15-07,2026-01-15T10:13:00Z,Harbor Assembly,Budget,Unity,-0.205,0.643
+15,DEMO-15-08,2026-01-15T10:13:30Z,Riverland Chamber,Climate,Civic,-0.047,0.488
+16,DEMO-16-01,2026-01-15T10:15:00Z,Riverland Chamber,Public health,Civic,0.043,0.418
+16,DEMO-16-02,2026-01-15T10:15:30Z,Summit Council,Budget,Unity,-0.316,0.695
+16,DEMO-16-03,2026-01-15T10:16:00Z,Harbor Assembly,Climate,Civic,0.074,0.739
+16,DEMO-16-04,2026-01-15T10:16:30Z,Riverland Chamber,Budget,Progress,-0.175,0.552
+16,DEMO-16-05,2026-01-15T10:17:00Z,Summit Council,Climate,Civic,-0.273,0.622
+16,DEMO-16-06,2026-01-15T10:17:30Z,Harbor Assembly,Public health,Progress,-0.014,0.669
+16,DEMO-16-07,2026-01-15T10:18:00Z,Riverland Chamber,Public health,Civic,-0.064,0.457
+16,DEMO-16-08,2026-01-15T10:18:30Z,Summit Council,Public health,Civic,0.27,0.337
+17,DEMO-17-01,2026-01-15T10:20:00Z,Summit Council,Climate,Progress,-0.263,0.671
+17,DEMO-17-02,2026-01-15T10:20:30Z,Harbor Assembly,Budget,Unity,-0.292,0.856
+17,DEMO-17-03,2026-01-15T10:21:00Z,Riverland Chamber,Climate,Civic,-0.198,0.455
+17,DEMO-17-04,2026-01-15T10:21:30Z,Summit Council,Budget,Progress,-0.154,0.812
+17,DEMO-17-05,2026-01-15T10:22:00Z,Harbor Assembly,Climate,Unity,-0.085,0.631
+17,DEMO-17-06,2026-01-15T10:22:30Z,Riverland Chamber,Budget,Unity,-0.131,0.703
+17,DEMO-17-07,2026-01-15T10:23:00Z,Summit Council,Budget,Unity,-0.452,0.592
+17,DEMO-17-08,2026-01-15T10:23:30Z,Harbor Assembly,Climate,Civic,-0.081,0.527
+18,DEMO-18-01,2026-01-15T10:25:00Z,Harbor Assembly,Climate,Unity,-0.082,0.559
+18,DEMO-18-02,2026-01-15T10:25:30Z,Riverland Chamber,Budget,Civic,-0.401,0.708
+18,DEMO-18-03,2026-01-15T10:26:00Z,Summit Council,Climate,Progress,-0.235,0.45
+18,DEMO-18-04,2026-01-15T10:26:30Z,Harbor Assembly,Public health,Unity,0.194,0.601
+18,DEMO-18-05,2026-01-15T10:27:00Z,Riverland Chamber,Climate,Unity,-0.05,0.47
+18,DEMO-18-06,2026-01-15T10:27:30Z,Summit Council,Public health,Unity,0.319,0.533
+18,DEMO-18-07,2026-01-15T10:28:00Z,Harbor Assembly,Public health,Civic,-0.037,0.458
+18,DEMO-18-08,2026-01-15T10:28:30Z,Riverland Chamber,Budget,Unity,-0.343,0.689
+19,DEMO-19-01,2026-01-15T10:30:00Z,Riverland Chamber,Climate,Civic,0.16,0.487
+19,DEMO-19-02,2026-01-15T10:30:30Z,Summit Council,Public health,Unity,-0.049,0.434
+19,DEMO-19-03,2026-01-15T10:31:00Z,Harbor Assembly,Education,Unity,0.225,0.258
+19,DEMO-19-04,2026-01-15T10:31:30Z,Riverland Chamber,Education,Unity,0.273,0.443
+19,DEMO-19-05,2026-01-15T10:32:00Z,Summit Council,Public health,Civic,0.01,0.443
+19,DEMO-19-06,2026-01-15T10:32:30Z,Harbor Assembly,Public health,Progress,0.195,0.655
+19,DEMO-19-07,2026-01-15T10:33:00Z,Riverland Chamber,Budget,Unity,-0.222,0.566
+19,DEMO-19-08,2026-01-15T10:33:30Z,Summit Council,Education,Progress,0.498,0.441
+20,DEMO-20-01,2026-01-15T10:35:00Z,Summit Council,Budget,Progress,-0.109,0.829
+20,DEMO-20-02,2026-01-15T10:35:30Z,Harbor Assembly,Climate,Progress,-0.135,0.583
+20,DEMO-20-03,2026-01-15T10:36:00Z,Riverland Chamber,Education,Progress,0.494,0.172
+20,DEMO-20-04,2026-01-15T10:36:30Z,Summit Council,Climate,Progress,0.095,0.645
+20,DEMO-20-05,2026-01-15T10:37:00Z,Harbor Assembly,Climate,Unity,-0.063,0.681
+20,DEMO-20-06,2026-01-15T10:37:30Z,Riverland Chamber,Education,Progress,0.284,0.479
+20,DEMO-20-07,2026-01-15T10:38:00Z,Summit Council,Budget,Progress,-0.495,0.766
+20,DEMO-20-08,2026-01-15T10:38:30Z,Harbor Assembly,Education,Civic,0.43,0.249
+21,DEMO-21-01,2026-01-15T10:40:00Z,Harbor Assembly,Budget,Unity,-0.553,0.725
+21,DEMO-21-02,2026-01-15T10:40:30Z,Riverland Chamber,Budget,Civic,-0.345,0.837
+21,DEMO-21-03,2026-01-15T10:41:00Z,Summit Council,Budget,Civic,-0.396,0.629
+21,DEMO-21-04,2026-01-15T10:41:30Z,Harbor Assembly,Public health,Progress,0.325,0.371
+21,DEMO-21-05,2026-01-15T10:42:00Z,Riverland Chamber,Climate,Unity,0.049,0.615
+21,DEMO-21-06,2026-01-15T10:42:30Z,Summit Council,Education,Unity,0.302,0.183
+21,DEMO-21-07,2026-01-15T10:43:00Z,Harbor Assembly,Education,Unity,0.195,0.449
+21,DEMO-21-08,2026-01-15T10:43:30Z,Riverland Chamber,Climate,Progress,-0.223,0.445
+22,DEMO-22-01,2026-01-15T10:45:00Z,Riverland Chamber,Climate,Civic,0.153,0.516
+22,DEMO-22-02,2026-01-15T10:45:30Z,Summit Council,Education,Unity,0.374,0.303
+22,DEMO-22-03,2026-01-15T10:46:00Z,Harbor Assembly,Budget,Civic,-0.3,0.829
+22,DEMO-22-04,2026-01-15T10:46:30Z,Riverland Chamber,Public health,Progress,0.158,0.386
+22,DEMO-22-05,2026-01-15T10:47:00Z,Summit Council,Public health,Progress,0.109,0.375
+22,DEMO-22-06,2026-01-15T10:47:30Z,Harbor Assembly,Education,Unity,0.464,0.272
+22,DEMO-22-07,2026-01-15T10:48:00Z,Riverland Chamber,Education,Civic,0.555,0.312
+22,DEMO-22-08,2026-01-15T10:48:30Z,Summit Council,Public health,Progress,0.13,0.531
+23,DEMO-23-01,2026-01-15T10:50:00Z,Summit Council,Budget,Progress,-0.365,0.537
+23,DEMO-23-02,2026-01-15T10:50:30Z,Harbor Assembly,Climate,Unity,0.125,0.54
+23,DEMO-23-03,2026-01-15T10:51:00Z,Riverland Chamber,Public health,Unity,-0.084,0.493
+23,DEMO-23-04,2026-01-15T10:51:30Z,Summit Council,Education,Progress,0.242,0.353
+23,DEMO-23-05,2026-01-15T10:52:00Z,Harbor Assembly,Public health,Progress,-0.063,0.383
+23,DEMO-23-06,2026-01-15T10:52:30Z,Riverland Chamber,Budget,Civic,-0.419,0.835
+23,DEMO-23-07,2026-01-15T10:53:00Z,Summit Council,Public health,Unity,0.047,0.413
+23,DEMO-23-08,2026-01-15T10:53:30Z,Harbor Assembly,Public health,Civic,-0.056,0.585
+24,DEMO-24-01,2026-01-15T10:55:00Z,Harbor Assembly,Public health,Civic,0.072,0.566
+24,DEMO-24-02,2026-01-15T10:55:30Z,Riverland Chamber,Education,Unity,0.488,0.496
+24,DEMO-24-03,2026-01-15T10:56:00Z,Summit Council,Public health,Unity,0.043,0.458
+24,DEMO-24-04,2026-01-15T10:56:30Z,Harbor Assembly,Public health,Progress,-0.093,0.513
+24,DEMO-24-05,2026-01-15T10:57:00Z,Riverland Chamber,Climate,Civic,-0.251,0.448
+24,DEMO-24-06,2026-01-15T10:57:30Z,Summit Council,Budget,Civic,-0.18,0.631
+24,DEMO-24-07,2026-01-15T10:58:00Z,Harbor Assembly,Climate,Unity,0.124,0.566
+24,DEMO-24-08,2026-01-15T10:58:30Z,Riverland Chamber,Climate,Unity,-0.125,0.672

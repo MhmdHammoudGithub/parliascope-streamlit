@@ -14,8 +14,10 @@ import streamlit as st
 
 from src.agent import PREDEFINED_QUESTIONS, provider_available, run_assistant
 from src.analytics import Analytics
-from src.charts import CHART_CONFIG, bar_chart, heatmap_chart, line_chart
+from src.chart_studio import render_chart_studio
+from src.charts import CHART_CONFIG, bar_chart, heatmap_chart, line_chart, speech_coverage_chart
 from src.cloud_data import PublicDatabaseDownloadError, download_public_database
+from src.live_demo import render_live_demo
 
 ROOT = Path(__file__).resolve().parent
 PROFILES = {"public": "ParlaCAP public corpus", "competition": "Competition research data"}
@@ -25,12 +27,16 @@ SERVER_SETTINGS = (
 )
 VIEWS = {
     "Overview": "overview", "Over time": "temporal", "Compare parliaments": "international",
-    "Insights": "insights", "Methodology": "methodology", "AI assistant": "assistant",
+    "Insights": "insights", "Chart studio": "studio", "Live demo": "live",
+    "Methodology": "methodology", "AI assistant": "assistant",
 }
 Fetch = Callable[[str, dict, str], Any]
+CORPUS_FILTERS = (("countries", "Countries"), ("parliaments", "Parliaments"),
+                  ("topics", "Topics"), ("political_groups", "Political groups"))
 STYLE = """
 <style>
     :root { --scope-ink: #182d46; --scope-muted: #53667a; --scope-grid: #dce6f0; }
+    .stAppDeployButton, [data-testid="stAppDeployButton"], [data-testid="stDeployButton"] { display: none; }
     [data-testid="stMainBlockContainer"] { padding: 2.9rem 3.2rem 2.5rem; max-width: 1440px; }
     [data-testid="stSidebar"] { border-right: 1px solid #dce6f0; }
     [data-testid="stSidebar"] .scope-brand { margin: .6rem 0 1.8rem; }
@@ -136,8 +142,7 @@ def _filters(profile: str, available: dict) -> dict:
     with st.sidebar:
         st.markdown("**Explore the corpus**")
         results = {}
-        for key, label in (("countries", "Countries"), ("parliaments", "Parliaments"),
-                           ("topics", "Topics"), ("political_groups", "Political groups")):
+        for key, label in CORPUS_FILTERS:
             options = available.get(key, [])
             if options:
                 results[key] = st.multiselect(
@@ -209,6 +214,17 @@ def _overview(fetch: Fetch, filters: dict, metric: str, label: str, coverage: li
     else:
         cards[3].metric("Parliaments", _format(len(coverage)))
 
+    st.button("Build a chart", on_click=_open_chart_studio)
+
+    st.subheader("Score coverage by parliament")
+    coverage_rows = sorted(kpis.get("by_parliament", []), key=lambda row: row["speech_count"], reverse=True)
+    if coverage_rows:
+        unit = st.radio("Coverage display", ("Speech count", "Percentage"), horizontal=True, key="coverage_unit")
+        _figure(speech_coverage_chart(coverage_rows, category="parliament", as_share=unit == "Percentage"),
+                "overview_score_coverage")
+    else:
+        st.info("No speeches match the active filters.")
+
     st.subheader("Patterns worth exploring")
     findings = fetch("findings", filters, metric)
     featured = []
@@ -256,6 +272,10 @@ def _overview(fetch: Fetch, filters: dict, metric: str, label: str, coverage: li
         st.write("How activated language is estimated to be. The competition lexicon supplies an arousal proxy. Positive and negative speech can both be highly activated.")
 
 
+def _open_chart_studio() -> None:
+    st.session_state["scope_page"] = "Chart studio"
+
+
 def _temporal(fetch: Fetch, filters: dict, metric: str, label: str, coverage: list[dict], available: dict) -> tuple[str, dict]:
     _hero("Emotionality over time", "Follow the tone of debate within a parliament and test how much of the pattern survives a fixed topic mix.")
     parliaments = sorted({row["parliament"] for row in coverage})
@@ -264,9 +284,10 @@ def _temporal(fetch: Fetch, filters: dict, metric: str, label: str, coverage: li
         return "temporal", filters
     chosen = st.selectbox("Parliament for this chart", parliaments, key="temporal_parliament")
     effective = {**filters, "parliaments": [chosen]}
-    options = ["Annual scores", "Topic-adjusted", "Year-over-year"] if available.get("topics") else ["Annual scores", "Year-over-year"]
+    options = ["Annual scores", "Year-over-year", "Speech volume"]
+    if available.get("topics"):
+        options.insert(1, "Topic-adjusted")
     view = st.radio("Series to display", options, horizontal=True, key="temporal_series")
-    rows = fetch("temporal", effective, metric)
     if view == "Topic-adjusted":
         adjusted = fetch("adjusted", effective, metric)
         if _has_values(adjusted, "raw") or _has_values(adjusted, "raw_all"):
@@ -279,7 +300,8 @@ def _temporal(fetch: Fetch, filters: dict, metric: str, label: str, coverage: li
                      "count": row.get("adjusted_n"), "ci_low": row.get("ci_low"), "ci_high": row.get("ci_high")},
                 ])
             _figure(line_chart(pairs, x="year", y="value", group="series", n="count", ci_low="ci_low",
-                               ci_high="ci_high", x_label="Year", y_label=label), "adjusted_chart")
+                               ci_high="ci_high", x_label="Year", y_label=label,
+                               range_slider=len(adjusted) > 1), "adjusted_chart")
             start, end = adjusted[0].get("baseline_year_start"), adjusted[0].get("baseline_year_end")
             st.caption(f"The fixed-weight series uses the {start}–{end} topic distribution. The unadjusted reference-topic line uses the same topic universe. The adjusted series has a gap when any reference topic has insufficient annual scores.")
             _table(adjusted, {"year": "Year", "raw_all": "Overall mean", "raw": "Reference-topic mean",
@@ -289,14 +311,25 @@ def _temporal(fetch: Fetch, filters: dict, metric: str, label: str, coverage: li
             st.info("There is insufficient topic evidence for this adjustment under the current filters.")
         return "adjusted", effective
 
+    rows = fetch("temporal", effective, metric)
+    if view == "Speech volume":
+        if rows:
+            _figure(speech_coverage_chart(rows, category="year"), "temporal_speech_volume")
+            _table(rows, {"year": "Year", "speech_count": "Speeches", "n": "Scored", "missing": "Unscored"})
+        else:
+            st.info("No dated speeches match the active filters.")
+        return "temporal", effective
+
     change = view == "Year-over-year"
     value = "yoy_change" if change else "mean"
     if _has_values(rows, value):
         low, high = ("yoy_ci_low", "yoy_ci_high") if change else ("ci_low", "ci_high")
-        _figure(line_chart(rows, x="year", y=value, n="n", ci_low=low, ci_high=high,
+        intervals = st.checkbox("Show 95% confidence intervals", value=True, key="temporal_intervals")
+        _figure(line_chart(rows, x="year", y=value, n="n",
+                           ci_low=low if intervals else None, ci_high=high if intervals else None,
                            x_label="Year", y_label=f"Change in {label.lower()}" if change else label,
-                           baseline=change), "temporal_chart")
-        st.caption("Hover to inspect the scored sample. Whiskers show approximate 95% intervals where they can be estimated. Incomplete years may differ in the debates they cover.")
+                           baseline=change, range_slider=len(rows) > 1), "temporal_chart")
+        st.caption("Hover to inspect the scored sample. Incomplete years may differ in the debates they cover.")
         _table(rows, {"year": "Year", "speech_count": "Speeches", "n": "Scored", "missing": "Unscored",
                       "mean": "Mean", "std": "Within-year SD", "yoy_change": "Year-over-year change",
                       "previous_n": "Scored in previous year"})
@@ -315,9 +348,17 @@ def _international(fetch: Fetch, filters: dict, metric: str, label: str, availab
         st.info("No comparable series satisfies the minimum sample and baseline requirements for the active filters.")
         return "international", filters
     y_label = "Change from own baseline (SD units)"
-    _figure(line_chart(rows, x="year", y="standardized", group="parliament", n="n",
-                       ci_low="standardized_ci_low", ci_high="standardized_ci_high",
-                       x_label="Year", y_label=y_label, baseline=True), "international_trends")
+    chart_view = st.radio("Comparison display", ("Trend lines", "Heatmap by year"),
+                          horizontal=True, key="international_display")
+    if chart_view == "Heatmap by year":
+        matrix = sorted(rows, key=lambda row: (row["year"], row["parliament"]))
+        _figure(heatmap_chart(matrix, x="year", y="parliament", z="standardized", n="n",
+                              z_label="Change (SD units)"), "international_year_heatmap")
+    else:
+        _figure(line_chart(rows, x="year", y="standardized", group="parliament", n="n",
+                           ci_low="standardized_ci_low", ci_high="standardized_ci_high",
+                           x_label="Year", y_label=y_label, baseline=True,
+                           range_slider=len({row["year"] for row in rows}) > 1), "international_trends")
     start, end = rows[0].get("baseline_year_start"), rows[0].get("baseline_year_end")
     st.caption(f"Each parliament's {label.lower()} is centered and scaled using its own {start}–{end} reference and the active topic and group filters. A positive value is above that reference. Language, speech coverage and topic coding may still affect patterns.")
 
@@ -351,6 +392,36 @@ def _international(fetch: Fetch, filters: dict, metric: str, label: str, availab
     else:
         st.caption("This profile has no observed topic labels for a heatmap.")
     return "international", filters
+
+
+def _category_ranking(rows: list[dict], category: str, category_label: str, label: str) -> None:
+    if not rows:
+        st.info("No categories match the active filters in this parliament.")
+        return
+    sort_column, limit_column = st.columns([2, 1])
+    with sort_column:
+        order = st.selectbox("Rank by", ("Highest average score", "Lowest average score", "Scored speeches"),
+                             key=f"{category}_order")
+    with limit_column:
+        limit = st.selectbox("Categories to show", (10, 5, 20), key=f"{category}_limit")
+    by_volume = order == "Scored speeches"
+    field = "n" if by_volume else "mean"
+    ranked = sorted(
+        (row for row in rows if row.get(field) is not None),
+        key=lambda row: row[field], reverse=order != "Lowest average score",
+    )
+    if ranked:
+        _figure(bar_chart(
+            ranked[:limit], x=category, y=field, n=None if by_volume else "n",
+            x_label="", y_label="Scored speeches" if by_volume else label, horizontal=True,
+            value_format=",d" if by_volume else ".3f",
+        ), f"{category}_ranking")
+    else:
+        st.info("No category has enough scored speeches to display an average.")
+    with st.expander(f"{category_label} data"):
+        table_rows = ranked + [row for row in rows if row.get(field) is None]
+        _table(table_rows, {category: category_label, "n": "Scored", "mean": label,
+                            "ci_low": "95% CI lower", "ci_high": "95% CI upper"})
 
 
 def _insights(fetch: Fetch, filters: dict, metric: str, label: str, available: dict, coverage: list[dict]) -> tuple[str, dict]:
@@ -393,27 +464,19 @@ def _insights(fetch: Fetch, filters: dict, metric: str, label: str, available: d
         else:
             st.caption("No available feature passed the paired-sample requirements for this selection.")
 
-    if available.get("political_groups"):
+    parliaments = sorted({row["parliament"] for row in coverage})
+    if available.get("political_groups") and parliaments:
         st.subheader("Political groups within parliaments")
-        groups = fetch("groups", filters, metric)
-        _table(groups, {"parliament": "Parliament", "political_group": "Political group", "n": "Scored",
-                        "mean": label, "ci_low": "95% CI lower", "ci_high": "95% CI upper"})
+        parliament = st.selectbox("Parliament for political group breakdown", parliaments, key="group_parliament")
+        groups = fetch("groups", {**filters, "parliaments": [parliament]}, metric)
+        _category_ranking(groups, "political_group", "Political group", label)
         st.caption("Group averages describe differences in measured speech tone within a chamber. The data do not establish ideological polarization.")
 
-    if available.get("topics") and coverage:
+    if available.get("topics") and parliaments:
         st.subheader("Topics within a parliament")
-        parliaments = sorted({row["parliament"] for row in coverage})
         parliament = st.selectbox("Parliament for topic breakdown", parliaments, key="topic_parliament")
-        effective = {**filters, "parliaments": [parliament]}
-        topics = [row for row in fetch("topics", effective, metric) if row.get("mean") is not None]
-        if topics:
-            topics.sort(key=lambda row: row["mean"], reverse=True)
-            _figure(bar_chart(topics, x="topic", y="mean", n="n", x_label="", y_label=label,
-                              horizontal=True), "topic_scores")
-            _table(topics, {"topic": "Topic", "n": "Scored", "mean": label,
-                            "ci_low": "95% CI lower", "ci_high": "95% CI upper"})
-        else:
-            st.caption("No topic has enough scored speeches to display a mean.")
+        topics = fetch("topics", {**filters, "parliaments": [parliament]}, metric)
+        _category_ranking(topics, "topic", "Topic", label)
     return "insights", filters
 
 
@@ -505,6 +568,23 @@ def main() -> None:
                     '<strong>ParliaScope AI</strong><small>Parliamentary emotion observatory</small></div>',
                     unsafe_allow_html=True)
 
+    nav, quick = st.columns([5, 1], gap="small")
+    with nav:
+        page = st.radio("Dashboard navigation", tuple(VIEWS), horizontal=True,
+                        label_visibility="collapsed", key="scope_page")
+    if VIEWS[page] == "live":
+        # Keep the corpus widgets' values while their sidebar is hidden.
+        corpus_keys = ["data_profile"]
+        for profile in PROFILES:
+            corpus_keys.extend(f"{profile}_{key}" for key, _ in CORPUS_FILTERS)
+            corpus_keys.extend((f"{profile}_years", f"{profile}_metric"))
+        for key in corpus_keys:
+            if key in st.session_state:
+                st.session_state[key] = st.session_state[key]
+        _hero("Live demo", "Replay synthetic parliamentary speeches batch by batch and watch the analysis update.")
+        render_live_demo(_figure)
+        return
+
     data_dir = Path(os.environ.get("PARLIASCOPE_DATA_DIR", ROOT / "data"))
     drive_url = os.environ.get("PARLIASCOPE_PUBLIC_DB_URL", "").strip()
     if drive_url and not (data_dir / "public.sqlite").is_file():
@@ -543,9 +623,6 @@ def main() -> None:
                                   index=list(metric_options).index("valence") if "valence" in metric_options else 0,
                                   format_func=lambda key: _metric_label(key, definitions), key=f"{profile}_metric")
     label = _metric_label(metric, definitions)
-    nav, quick = st.columns([5, 1], gap="small")
-    with nav:
-        page = st.radio("Dashboard navigation", tuple(VIEWS), horizontal=True, label_visibility="collapsed", key="scope_page")
     if analytics.metadata.get("partial"):
         st.warning("This database contains a row-limited sample prepared for testing. Rebuild without a row limit for analysis.")
     view = VIEWS[page]
@@ -560,6 +637,9 @@ def main() -> None:
         view, effective = _international(fetch, filters, metric, label, available)
     elif view == "insights":
         view, effective = _insights(fetch, filters, metric, label, available, coverage)
+    elif view == "studio":
+        _hero("Chart studio", "Choose an analysis and visualise the filtered data. Add charts to compare them side by side.")
+        render_chart_studio(fetch, filters, metric, label, available, coverage, profile, _figure)
     elif view == "methodology":
         _methodology(analytics, metric, label, profile)
     else:

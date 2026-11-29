@@ -47,7 +47,7 @@ def line_chart(
     rows: Iterable[Mapping[str, Any]], *, x: str, y: str, group: str | None = None,
     n: str | None = None, ci_low: str | None = None, ci_high: str | None = None,
     title: str = "", x_label: str | None = None, y_label: str | None = None,
-    baseline: bool = False,
+    baseline: bool = False, range_slider: bool = False, value_format: str = ".3f",
 ) -> go.Figure:
     """Plot series with optional intervals, sample counts, and a zero reference line."""
     figure = go.Figure()
@@ -68,7 +68,7 @@ def line_chart(
                             and row.get(y) is not None else None for row in selected],
                 color=color, thickness=1, width=3,
             )
-        template = "%{x}<br>%{y:.3f}"
+        template = f"%{{x}}<br>%{{y:{value_format}}}"
         if n:
             template += "<br>Scored speeches: %{customdata:,d}"
         figure.add_scatter(
@@ -83,14 +83,62 @@ def line_chart(
     if baseline:
         figure.add_hline(y=0, line=dict(color=MUTED, dash="dot", width=1.5))
     if x == "year":
-        figure.update_xaxes(dtick=1, tickformat="d")
-    return _layout(figure, title, x_label=x_label or _label(x), y_label=y_label or _label(y))
+        if range_slider:
+            figure.update_xaxes(tickformat="d", rangeslider=dict(visible=True, thickness=0.11))
+        else:
+            figure.update_xaxes(dtick=1, tickformat="d")
+    _layout(figure, title, x_label=x_label or _label(x), y_label=y_label or _label(y))
+    if range_slider and group:
+        figure.update_layout(legend=dict(y=1.02, yanchor="bottom"))
+    return figure
+
+
+def speech_coverage_chart(
+    rows: Iterable[Mapping[str, Any]], *, category: str, as_share: bool = False,
+) -> go.Figure:
+    """Compare scored and unscored speeches by chamber or year."""
+    data = list(rows)
+    by_year = category == "year"
+    axis_label = "Share of speeches" if as_share else "Speeches"
+    tickformat = ".0%" if as_share else ",d"
+    categories = [row[category] for row in data]
+    category_hover = "%{x:d}" if by_year else "%{y}"
+    share_hover = " · %{y:.1%}" if by_year else " · %{x:.1%}"
+    figure = go.Figure()
+    for field, label, color in (("n", "Scored", COLORS[0]), ("missing", "Unscored", "#8095AA")):
+        counts = [row[field] for row in data]
+        amounts = [
+            row[field] / row["speech_count"] if row["speech_count"] else 0
+            for row in data
+        ] if as_share else counts
+        figure.add_bar(
+            x=categories if by_year else amounts, y=amounts if by_year else categories,
+            name=label, marker_color=color, orientation="v" if by_year else "h",
+            customdata=counts,
+            hovertemplate=(
+                category_hover + "<br>%{customdata:,d} speeches" + (share_hover if as_share else "")
+                + "<extra>%{fullData.name}</extra>"
+            ),
+        )
+    figure.update_layout(barmode="stack", bargap=0.28)
+    if by_year:
+        figure.update_xaxes(tickformat="d", rangeslider=dict(visible=len(data) > 1, thickness=0.11))
+        figure.update_yaxes(rangemode="tozero", tickformat=tickformat)
+        _layout(figure, "", x_label="Year", y_label=axis_label)
+        figure.update_layout(legend=dict(y=1.02, yanchor="bottom"))
+        return figure
+    figure.update_yaxes(autorange="reversed")
+    figure.update_xaxes(tickformat=tickformat)
+    if as_share:
+        figure.update_xaxes(range=[0, 1])
+    return _layout(figure, "", x_label=axis_label, y_label="", height=max(300, 125 + len(data) * 34))
 
 
 def bar_chart(
     rows: Iterable[Mapping[str, Any]], *, x: str, y: str, group: str | None = None,
     n: str | None = None, title: str = "", x_label: str | None = None,
     y_label: str | None = None, horizontal: bool = False, baseline: bool = False,
+    value_format: str = ".3f",
 ) -> go.Figure:
     """Plot solo or grouped bars from categorical x values and numeric y values."""
     figure = go.Figure()
@@ -99,7 +147,7 @@ def bar_chart(
     for index, (label, values) in enumerate(split.items()):
         category = [row.get(x) for row in values]
         number = [row.get(y) for row in values]
-        template = "%{y}<br>%{x:.3f}" if horizontal else "%{x}<br>%{y:.3f}"
+        template = f"%{{y}}<br>%{{x:{value_format}}}" if horizontal else f"%{{x}}<br>%{{y:{value_format}}}"
         if n:
             template += "<br>Scored speeches: %{customdata:,d}"
         figure.add_bar(
@@ -115,6 +163,8 @@ def bar_chart(
             figure.add_vline(x=0, line=dict(color=MUTED, dash="dot", width=1.5))
     else:
         figure.update_xaxes(categoryorder="array", categoryarray=categories)
+        if x == "year":
+            figure.update_xaxes(tickformat="d")
         if baseline:
             figure.add_hline(y=0, line=dict(color=MUTED, dash="dot", width=1.5))
     figure.update_layout(barmode="group", bargap=0.27)
@@ -147,4 +197,6 @@ def heatmap_chart(
         colorbar=dict(title=dict(text=z_label or _label(z), side="right"), thickness=13),
     ))
     figure.update_yaxes(autorange="reversed")
+    if x == "year":
+        figure.update_xaxes(tickformat="d")
     return _layout(figure, title, x_label=_label(x), y_label=_label(y), height=max(370, 115 + len(labels) * 23))
